@@ -22,7 +22,7 @@ Product-catalog admin panel showcasing **Filament 5 on Laravel 13** — full CRU
 - Laravel 13, Filament 5, Livewire 4
 - PHP 8.3+ (runtime pinned 8.4), Bun-first frontend (Vite 8, Tailwind 4)
 - SQLite for dev/test, MySQL 8.4 for prod
-- PHPUnit 12, Pint, GitHub Actions CI, Dependabot
+- PHPUnit 12, Pint, GitHub Actions CI
 
 ## Quickstart
 
@@ -96,8 +96,7 @@ Dockerfile               # vendor → frontend → production (non-root + HEALTH
 compose.yaml             # dev (8000:8000, sqlite + mysql 8.4 service)
 compose.prod.yaml        # prod (8080:8000, mysql 8.4, fail-fast APP_KEY/DB_PASSWORD)
 .github/
-├── workflows/ci.yml     # lint + test + docker
-└── dependabot.yml        # weekly: composer / bun / docker / actions
+└── workflows/ci.yml     # lint + test + docker
 ```
 
 ## Reset database
