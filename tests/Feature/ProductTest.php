@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\Product;
+use App\Models\User;
+use Filament\Facades\Filament;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -63,5 +65,31 @@ class ProductTest extends TestCase
         $this->assertSame(1, Product::where('status', 'active')->count());
         $this->assertSame(1, Product::where('is_featured', true)->count());
         $this->assertSame(1, Product::where('stock', '<', 20)->count());
+    }
+
+    public function test_global_search_finds_products_by_partial_name(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Product::factory()->create(['name' => 'Wireless Headphones']);
+        Product::factory()->create(['name' => 'Desk Lamp']);
+
+        $results = Filament::getGlobalSearchProvider()->getResults('headph');
+
+        $this->assertSame(
+            ['Wireless Headphones'],
+            $results->getCategories()->flatten(1)->pluck('title')->all(),
+        );
+    }
+
+    public function test_global_search_returns_no_results_for_unmatched_term(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Product::factory()->create(['name' => 'Wireless Headphones']);
+
+        $results = Filament::getGlobalSearchProvider()->getResults('zzzznomatch');
+
+        $this->assertCount(0, $results->getCategories());
     }
 }
